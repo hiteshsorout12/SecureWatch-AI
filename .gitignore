@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environment
+faceenv/
+venv/
+.env/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Database
+*.db
+*.sqlite3
+
+# Environment variables
+.env
+
+# Build
+build/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+.env
+.env.*
+!.env.example
+
+.venv/
+venv/
+faceenv/
+__pycache__/
+*.py[cod]
+
+.git/
+logs/
+evidence/
+captures/
+recordings/
+behavior/
+ssl/
+
+*.pem
+*.key
+*.p12
+*.pfx
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+*.pkl
+*.pickle
+
+node_modules/
+.pytest_cache/
+.idea/
+.vscode/

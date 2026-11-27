@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="/auth-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidence Center | SecureWatch AI</title>
+
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <!-- ===========================
+             SIDEBAR
+        ============================ -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <h2>SecureWatch</h2>
+                    <span>AI Security</span>
+                </div>
+            </div>
+
+            <nav>
+                <a href="/">
+                    <i class="fa-solid fa-table-columns"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/evidence" class="active">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Evidence Center</span>
+                </a>
+                <a href="/location">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Location</span>
+                </a>
+                <a href="/settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" onclick="logout(); return false;">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-dot"></div>
+                <div>
+                    <strong>Monitoring Active</strong>
+                    <small>SecureWatch AI</small>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===========================
+             MAIN CONTENT
+        ============================ -->
+        <main class="main">
+            <!-- Topbar Header -->
+            <header class="topbar">
+                <div>
+                    <h1><i class="fa-solid fa-folder-open text-blue"></i> Evidence Center</h1>
+                    <p>Comprehensive record of all detected intrusion packages & forensic logs.</p>
+                </div>
+
+                <div class="top-right">
+                    <div class="time-card">
+                        <i class="fa-regular fa-clock"></i>
+                        <div>
+                            <h3 id="liveTime">--:--</h3>
+                            <span id="liveDate">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Evidence Summary Stats -->
+            <section class="evidence-stats">
+                <div class="evidence-stat-card">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <div>
+                        <h3 id="statTotal">0</h3>
+                        <span>Total Evidence</span>
+                    </div>
+                </div>
+                <div class="evidence-stat-card high">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <div>
+                        <h3 id="statHigh">0</h3>
+                        <span>High Risk</span>
+                    </div>
+                </div>
+                <div class="evidence-stat-card medium">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <div>
+                        <h3 id="statMedium">0</h3>
+                        <span>Medium Risk</span>
+                    </div>
+                </div>
+                <div class="evidence-stat-card low">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <div>
+                        <h3 id="statLow">0</h3>
+                        <span>Low Risk</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Evidence Filters & Search Toolbar -->
+            <section class="toolbar-card glass-card">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" onkeyup="filterEvidence()"
+                        placeholder="Search by Event ID, Type, or Threat level...">
+                </div>
+                <div class="filter-actions">
+                    <button class="filter-btn active" onclick="filterByRisk('ALL')">All</button>
+                    <button class="filter-btn danger" onclick="filterByRisk('HIGH')">High Risk</button>
+                    <button class="filter-btn warning" onclick="filterByRisk('MEDIUM')">Medium</button>
+                    <button class="filter-btn success" onclick="filterByRisk('LOW')">Low Risk</button>
+                </div>
+            </section>
+
+            <!-- Evidence Cards Grid -->
+            <div id="eventContainer" class="event-grid">
+                <!-- Dynamically populated by JS -->
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>© 2026 SecureWatch AI</p>
+                <span>AI Powered Laptop Intrusion Detection & Monitoring System</span>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Image Lightbox -->
+    <div class="modal evidence-lightbox" id="imageLightbox" style="display:none;" onclick="closeLightbox(event)">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <button class="lightbox-close" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+            <img id="lightboxImage" src="" alt="Evidence Photo">
+        </div>
+    </div>
+
+    <!-- Metadata Modal -->
+    <div class="modal" id="metadataModal" style="display:none;" onclick="closeMetadataModal(event)">
+        <div class="modal-content metadata-modal-content" onclick="event.stopPropagation()">
+            <button class="lightbox-close" onclick="closeMetadataModal()"><i class="fa-solid fa-xmark"></i></button>
+            <h2><i class="fa-solid fa-circle-info"></i> Event Details</h2>
+            <div class="metadata-rows" id="metadataRows"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="evidence.js"></script>
+    <script>
+        // Header Live Clock
+        function updateClock() {
+            const now = new Date();
+            const liveTime = document.getElementById("liveTime");
+            const liveDate = document.getElementById("liveDate");
+            if (liveTime) liveTime.innerHTML = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+            if (liveDate) liveDate.innerHTML = now.toDateString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function logout() {
+            localStorage.removeItem("securewatch_token");
+            localStorage.removeItem("securewatch_user");
+            window.location = "/login";
+        }
+    </script>
+</body>
+
+</html>

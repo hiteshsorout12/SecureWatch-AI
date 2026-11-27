@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="/auth-guard.js"></script>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>
+
+        Settings
+
+    </title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div>
+                    <h2>SecureWatch</h2>
+                    <span>AI Security</span>
+                </div>
+
+            </div>
+
+            <nav>
+
+                <a href="/">
+                    <i class="fa-solid fa-table-columns"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="/evidence">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Evidence</span>
+                </a>
+
+                <a href="/location">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Location</span>
+                </a>
+
+                <a href="/settings" class="active">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <a href="#" onclick="logout(); return false;">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-dot"></div>
+                <div>
+                    <strong>Monitoring Active</strong>
+                    <small>SecureWatch AI</small>
+                </div>
+            </div>
+
+        </aside>
+
+        <main class="main">
+
+            <h1>
+
+                ⚙ SecureWatch Settings
+
+            </h1>
+
+            <br>
+
+            <div class="dashboard-row">
+
+                <div class="glass-card">
+
+                    <h2>
+
+                        General
+
+                    </h2>
+
+                    <br>
+
+                    <label>
+
+                        <input id="startup" type="checkbox">
+
+                        Start SecureWatch on Windows Startup
+
+                    </label>
+
+                    <br><br>
+
+                    <label>
+
+                        <input id="notification" type="checkbox">
+
+                        Desktop Notifications
+
+                    </label>
+
+                    <br><br>
+
+                    <label>
+
+                        <input id="email" type="checkbox">
+
+                        Email Alerts
+
+                    </label>
+
+                    <br><br>
+
+                    <label>
+
+                        <input id="sound" type="checkbox">
+
+                        Alarm Sound
+
+                    </label>
+
+                </div>
+
+                <div class="glass-card">
+
+                    <h2>
+
+                        Security
+
+                    </h2>
+
+                    <br>
+
+                    <button class="primary-btn" onclick="showOwnerOptions()">
+
+                        👤 Register Owner Face
+
+                    </button>
+
+                    <input type="file" id="ownerPhotos" multiple accept="image/*" style="display:none"
+                        onchange="uploadOwnerPhotos()">
+
+                    <br><br>
+
+                    <button class="warning-btn" onclick="changeEmail()">
+
+                        📧 Change Email
+
+                    </button>
+
+                    <br><br>
+
+                    <button class="danger-btn" onclick="clearEvidence()">
+
+                        🗑 Clear Evidence
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <br>
+
+            <button class="primary-btn" onclick="saveSettings()">
+
+                💾 Save Settings
+
+            </button>
+
+        </main>
+
+    </div>
+
+    <div id="ownerModal" class="modal" style="display:none;">
+
+        <div class="modal-content">
+
+            <h2>
+                👤 Register Owner Face
+            </h2>
+
+            <br>
+
+            <button class="primary-btn" onclick="captureOwnerPhotos()">
+                📷 Capture From Camera
+            </button>
+
+            <br><br>
+
+            <button class="warning-btn" onclick="document.getElementById('ownerPhotos').click()">
+                📁 Upload Photos
+            </button>
+
+            <br><br>
+
+            <button class="danger-btn" onclick="closeOwnerModal()">
+                ✖ Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="/utils.js"></script>
+
+    <script src="/notification.js"></script>
+
+    <script src="/settings.js"></script>
+
+</body>
+
+</html>

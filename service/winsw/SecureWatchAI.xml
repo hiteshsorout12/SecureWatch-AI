@@ -1,0 +1,25 @@
+<service>
+
+  <id>SecureWatchAI</id>
+
+  <name>SecureWatch AI</name>
+
+  <description>SecureWatch AI Intruder Detection Service</description>
+
+  <executable>E:\securewatch-ai\faceenv\Scripts\python.exe</executable>
+
+  <arguments>-u service\launcher.py</arguments>
+
+  <workingdirectory>E:\securewatch-ai</workingdirectory>
+
+  <startmode>Automatic</startmode>
+
+  <stoptimeout>15sec</stoptimeout>
+
+  <logpath>E:\securewatch-ai\logs</logpath>
+
+  <log mode="roll-by-size"/>
+
+  <onfailure action="restart" delay="5 sec"/>
+
+</service>

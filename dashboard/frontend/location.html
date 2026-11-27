@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <script src="/auth-guard.js"></script>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        SecureWatch AI | Live Tracking
+
+    </title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- ========================================= -->
+        <!-- Sidebar -->
+        <!-- ========================================= -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div>
+                    <h2>SecureWatch</h2>
+                    <span>AI Security</span>
+                </div>
+
+            </div>
+
+            <nav>
+
+                <a href="/">
+                    <i class="fa-solid fa-table-columns"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="/evidence">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Evidence</span>
+                </a>
+
+                <a href="/location" class="active">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Location</span>
+                </a>
+
+                <a href="/settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <a href="#" onclick="logout(); return false;">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-dot"></div>
+                <div>
+                    <strong>Monitoring Active</strong>
+                    <small>SecureWatch AI</small>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- ========================================= -->
+        <!-- Main -->
+        <!-- ========================================= -->
+
+        <main class="main">
+
+            <!-- ===================================== -->
+            <!-- Page Header -->
+            <!-- ===================================== -->
+
+            <div class="page-title">
+
+                <div>
+
+                    <h1>
+
+                        🛰 SecureWatch Live Tracking
+
+                    </h1>
+
+                    <p>
+
+                        Windows GPS • Live Route • Real-Time Monitoring
+
+                    </p>
+
+                </div>
+
+                <div class="live-status">
+
+                    <span class="status-dot" id="statusDot">
+
+                    </span>
+
+                    <strong id="trackingStatus">
+
+                        Connecting...
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <!-- ===================================== -->
+            <!-- Main Grid -->
+            <!-- ===================================== -->
+
+            <div class="tracking-layout">
+
+                <!-- ================================= -->
+                <!-- Left Side -->
+                <!-- ================================= -->
+
+                <section class="tracking-map-card">
+
+                    <div class="card-header">
+
+                        <h2>
+
+                            <i class="fa-solid fa-location-crosshairs"></i>
+
+                            Live Device Tracking
+
+                        </h2>
+
+                        <div class="map-toolbar">
+
+                            <button class="map-btn" onclick="refreshLocation()">
+
+                                <i class="fa-solid fa-rotate"></i>
+
+                            </button>
+
+                            <button class="map-btn" onclick="centerOnDevice()">
+
+                                <i class="fa-solid fa-crosshairs"></i>
+
+                            </button>
+
+                            <button class="map-btn" onclick="toggleAutoFollow()">
+
+                                <i class="fa-solid fa-location-arrow"></i>
+
+                            </button>
+
+                            <button class="map-btn" onclick="clearRoute()">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Live Map -->
+
+                    <div id="map" style="height:650px;">
+
+                        <!-- Floating GPS Information -->
+
+                        <div class="floating-location-card">
+
+                            <div class="floating-row">
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                                <strong id="cityCardFloating">
+
+                                    --
+
+                                    </span>
+
+                            </div>
+
+                            <div class="floating-row">
+
+                                <i class="fa-solid fa-earth-asia"></i>
+
+                                <strong id="country">
+
+                                    --
+
+                                    </span>
+
+                            </div>
+
+                            <div class="floating-row">
+
+                                <i class="fa-solid fa-satellite"></i>
+
+                                <span id="providerFloating">
+
+                                    Windows GPS
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                </section>
+
+                <!-- ================================= -->
+                <!-- Right Side -->
+                <!-- Tracking Information Starts Here -->
+                <!-- ================================= -->
+
+                <section class="tracking-sidebar">
+                    <!-- ========================================= -->
+                    <!-- Device Status -->
+                    <!-- ========================================= -->
+
+                    <div class="glass-card tracking-card">
+
+                        <div class="card-title">
+
+                            <i class="fa-solid fa-laptop"></i>
+
+                            Device Status
+
+                        </div>
+
+                        <div class="status-banner">
+
+                            <div class="status-indicator">
+
+                                <span class="status-circle"></span>
+
+                                <strong id="deviceStatus">
+
+                                    ONLINE
+
+                                </strong>
+
+                            </div>
+
+                            <small id="lastUpdate">
+
+                                Updating...
+
+                            </small>
+
+                        </div>
+
+                        <div class="device-grid">
+
+                            <div class="device-item">
+
+                                <span>
+
+                                    Device
+
+                                </span>
+
+                                <strong id="deviceName">
+
+                                    SecureWatch Laptop
+
+                                </strong>
+
+                            </div>
+
+                            <div class="device-item">
+
+                                <span>
+
+                                    Provider
+
+                                </span>
+
+                                <strong id="providerCard">
+
+                                    Windows GPS
+
+                                </strong>
+
+                            </div>
+
+                            <div class="device-item">
+
+                                <span>
+
+                                    Accuracy
+
+                                </span>
+
+                                <strong id="accuracy">
+
+                                    --
+
+                                </strong>
+
+                            </div>
+
+                            <div class="device-item">
+
+                                <span>
+
+                                    Movement
+
+                                </span>
+
+                                <strong id="movementStatus">
+
+                                    Stationary
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================================= -->
+                    <!-- Current Location -->
+                    <!-- ========================================= -->
+
+                    <div class="glass-card tracking-card">
+
+                        <div class="card-title">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Current Location
+
+                        </div>
+
+                        <div class="device-grid">
+
+                            <div class="device-item">
+
+                                <span>
+
+                                    City
+
+                                </span>
+
+                                <strong id="cityCard">
+
+                                    --
+
+                                </strong>
+
+                            </div>
+
+                            <div class="device-item">
+
+                                <span>
+
+                                    Country
+
+                                </span>
+
+                                <strong id="countryCard">
+
+                                    --
+
+                                </strong>
+
+                            </div>
+
+                            <div class="device-item">
+
+                                <span>
+
+                                    Latitude
+
+                                </span>
+
+                                <strong id="latitude">
+
+                                    --
+
+                                </strong>
+
+                            </div>
+
+                            <div class="device-item">
+
+                                <span>
+
+                                    Longitude
+
+                                </span>
+
+                                <strong id="longitude">
+
+                                    --
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================================= -->
+                    <!-- Security -->
+                    <!-- ========================================= -->
+
+                    <div class="glass-card tracking-card">
+
+                        <div class="card-title">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                            Security Status
+
+                        </div>
+
+                        <div class="device-grid">
+
+                            <div class="device-item">
+
+                                <span>
+
+                                    Threat Level
+
+                                </span>
+
+                                <strong id="riskLevel" style="color:#4CAF50;">
+
+                                    SAFE
+
+                                </strong>
+
+                            </div>
+
+                            <div class="device-item">
+
+                                <span>
+
+                                    Unknown Face
+
+                                </span>
+
+                                <strong id="unknownFace">
+
+                                    No
+
+                                </strong>
+
+                            </div>
+
+                            <div class="device-item">
+
+                                <span>
+
+                                    Camera
+
+                                </span>
+
+                                <strong id="cameraState">
+
+                                    Ready
+
+                                </strong>
+
+                            </div>
+
+                            <div class="device-item">
+
+                                <span>
+
+                                    Last Detection
+
+                                </span>
+
+                                <strong id="lastDetection">
+
+                                    None
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================================= -->
+                    <!-- Quick Controls -->
+                    <!-- ========================================= -->
+
+                    <div class="glass-card tracking-card">
+
+                        <div class="card-title">
+
+                            <i class="fa-solid fa-gamepad"></i>
+
+                            Quick Controls
+
+                        </div>
+
+                        <div class="quick-actions">
+
+                            <button class="primary-btn" onclick="refreshLocation()">
+
+                                <i class="fa-solid fa-rotate"></i>
+
+                                Refresh
+
+                            </button>
+
+                            <button class="secondary-btn" onclick="centerOnDevice()">
+
+                                <i class="fa-solid fa-crosshairs"></i>
+
+                                Locate
+
+                            </button>
+
+                            <button class="secondary-btn" onclick="navigateLocation()">
+
+                                <i class="fa-solid fa-location-arrow"></i>
+
+                                Navigate
+
+                            </button>
+
+                            <button class="secondary-btn" onclick="openGoogleMaps()">
+
+                                <i class="fa-brands fa-google"></i>
+
+                                Google Maps
+
+                            </button>
+
+                            <button class="secondary-btn" onclick="copyCoordinates()">
+
+                                <i class="fa-solid fa-copy"></i>
+
+                                Copy GPS
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================================= -->
+                    <!-- Latest Evidence -->
+                    <!-- ========================================= -->
+
+                    <div class="glass-card tracking-card">
+
+                        <div class="card-title">
+
+                            <i class="fa-solid fa-camera"></i>
+
+                            Latest Evidence
+
+                        </div>
+
+                        <div class="latest-evidence">
+
+                            <img id="latestEvidence" src="/static/images/no-image.png" alt="Evidence">
+
+                            <div class="evidence-info">
+
+                                <strong id="evidenceTitle">
+
+                                    No Evidence
+
+                                </strong>
+
+                                <small id="evidenceTime">
+
+                                    Waiting for activity...
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- Floating Emergency Button -->
+    <!-- ========================================= -->
+
+    <div id="emergencyFab" class="emergency-fab">
+
+        <button onclick="focusOnEmergency()">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+        </button>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- Loading Overlay -->
+    <!-- ========================================= -->
+
+    <div id="trackingLoader" class="tracking-loader">
+
+        <div class="loader-content">
+
+            <div class="loader-spinner">
+
+            </div>
+
+            <h2>
+
+                Connecting to SecureWatch...
+
+            </h2>
+
+            <p>
+
+                Initializing Live GPS Tracking
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- Scripts -->
+    <!-- ========================================= -->
+
+    <script src="/socket.io.min.js"></script>
+
+    <script src="/utils.js"></script>
+
+    <script src="/notification.js"></script>
+
+    <script src="/socket.js"></script>
+
+    <script src="/location.js"></script>
+
+    <script>
+
+        window.addEventListener(
+
+            "load",
+
+            () => {
+
+                const loader = document.getElementById(
+
+                    "trackingLoader"
+
+                );
+
+                setTimeout(
+
+                    () => {
+
+                        loader.style.opacity = "0";
+
+                        setTimeout(
+
+                            () => {
+
+                                loader.remove();
+
+                            },
+
+                            400
+
+                        );
+
+                    },
+
+                    900
+
+                );
+
+            }
+
+        );
+
+    </script>
+
+</body>
+
+</html>
