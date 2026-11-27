@@ -19,21 +19,12 @@ logger.info("=" * 60)
 logger.info("SecureWatch Production Server")
 logger.info("=" * 60)
 
-cert_file = os.getenv("SSL_CERT_FILE") or os.path.join("ssl", "192.168.1.39+2.pem")
-key_file = os.getenv("SSL_KEY_FILE") or os.path.join("ssl", "192.168.1.39+2-key.pem")
+cert_file = os.getenv("SSL_CERT_FILE") or os.path.join("ssl", "cert.pem")
+key_file = os.getenv("SSL_KEY_FILE") or os.path.join("ssl", "key.pem")
 
 logger.info(f"Using SSL cert: {cert_file}")
 
-# NOTE on remote access ("access from anywhere" instead of only devices on
-# the same Wi-Fi): binding to 0.0.0.0 (below) already makes this server
-# reachable from other devices - the piece that was actually missing is
-# that this cert used to be hardcoded to one specific LAN IP
-# (192.168.1.39), which only your laptop's own network could ever route
-# to. That's now read from .env (SSL_CERT_FILE / SSL_KEY_FILE) so it's
-# not tied to a specific network anymore, but a cert alone doesn't make a
-# private LAN address reachable from the internet - see NETWORK_ACCESS.md
-# for the actual options (Cloudflare Tunnel / port forwarding + dynamic
-# DNS / your own TURN+reverse proxy setup) - see NETWORK_ACCESS.md.
+
 
 socketio.run(
     app,

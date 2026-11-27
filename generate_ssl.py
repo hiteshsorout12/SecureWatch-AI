@@ -22,7 +22,7 @@ subject = issuer = x509.Name([
     x509.NameAttribute(NameOID.STATE_OR_PROVINCE_NAME, "Haryana"),
     x509.NameAttribute(NameOID.LOCALITY_NAME, "Mathura"),
     x509.NameAttribute(NameOID.ORGANIZATION_NAME, "SecureWatch AI"),
-    x509.NameAttribute(NameOID.COMMON_NAME, "192.168.1.39"),
+    x509.NameAttribute(NameOID.COMMON_NAME, "localhost"),
 ])
 
 cert = (
@@ -39,7 +39,6 @@ cert = (
         x509.SubjectAlternativeName([
             x509.DNSName("localhost"),
             x509.IPAddress(ipaddress.ip_address("127.0.0.1")),
-            x509.IPAddress(ipaddress.ip_address("192.168.1.39")),
         ]),
         critical=False,
     )
